@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>愛語檢查器：拆除對話地雷</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部狀態列 (遊戲中顯示) -->
+    <header class="hud" id="hud" style="display: none;">
+      <div class="hud-top">
+        <span class="stage-pill" id="hud-stage">第 1 / 4 關</span>
+        <div class="hud-actions">
+          <span class="ledger-badge" id="hud-ledger" title="累積的人情帳本頁數">📓 帳本 0 頁</span>
+          <button class="btn-cheat" id="btn-open-cheat" type="button">節能小抄</button>
+        </div>
+      </div>
+      <div class="meters">
+        <div class="meter-box">
+          <div class="meter-header">
+            <span>🔋 社交電量</span>
+            <span id="val-energy">70%</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill fill-energy" id="bar-energy" style="width: 70%;"></div>
+          </div>
+        </div>
+        <div class="meter-box">
+          <div class="meter-header">
+            <span>🕊️ 對方安心度</span>
+            <span id="val-safety">50%</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill fill-safety" id="bar-safety" style="width: 50%;"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 畫面 1：首頁 -->
+    <main class="screen active" id="screen-start">
+      <div class="hero-card">
+        <div class="hero-icon">🧨</div>
+        <span class="hero-tag">社恐生存機制 × 四攝法實戰</span>
+        <h1 class="hero-title">愛語檢查器：拆除對話地雷</h1>
+        <p class="hero-sub">高共鳴不一定需要高字數。<br>收錄 30 個校園與日常現場，每次隨機抽選 4 關挑戰。</p>
+        <ul class="intro-rules">
+          <li><strong>雙卡拆彈</strong>：每關依序挑選「觀察鏡頭卡」與「後續行動卡」，組出你的真實應對。</li>
+          <li><strong>小心似是而非</strong>：選項中混有「聽起來好像也可以」的微漏電牌，與日常容易脫口而出的隱微地雷。</li>
+          <li><strong>四燈驗算</strong>：送出後以【真、善、適、益】四盞燈即時驗算，凌晨一點半還會結算你的隱形人情帳本。</li>
+        </ul>
+        <button class="btn-primary" id="btn-start" type="button">隨機抽選 4 關・開始拆彈</button>
+        <p class="pool-hint" id="pool-hint">題庫載入中...</p>
+      </div>
+    </main>
+
+    <!-- 畫面 2：關卡挑戰與驗算 -->
+    <main class="screen" id="screen-game">
+      <!-- 情境卡片 -->
+      <section class="scenario-card">
+        <div class="scenario-meta">
+          <span class="scenario-label" id="sc-label">情境載入中</span>
+          <span class="scenario-cat" id="sc-cat">主題</span>
+        </div>
+        <h2 class="scenario-title" id="sc-title">載入中...</h2>
+        <div class="chat-bubble">
+          <span class="chat-sender" id="sc-sender">對話對象</span>
+          <div id="sc-text"></div>
+        </div>
+      </section>
+
+      <!-- 選牌與預覽容器 -->
+      <div id="play-area">
+        <section class="combo-box">
+          <div class="combo-title">
+            <span>拆彈組合預覽</span>
+            <span id="combo-status">請選滿 2 張卡</span>
+          </div>
+          <div class="slot-item empty" id="slot-a">① 尚未選擇觀察鏡頭卡</div>
+          <div class="slot-item empty" id="slot-b">② 尚未選擇後續行動卡</div>
+        </section>
+
+        <section class="step-section">
+          <div class="step-header">
+            <span class="step-num">1</span>
+            <span class="step-title">選擇【觀察鏡頭卡】（先看見什麼）</span>
+          </div>
+          <div class="card-list" id="list-a"></div>
+        </section>
+
+        <section class="step-section">
+          <div class="step-header">
+            <span class="step-num">2</span>
+            <span class="step-title">選擇【後續行動卡】（怎麼陪伴或設界線）</span>
+          </div>
+          <div class="card-list" id="list-b"></div>
+        </section>
+
+        <button class="btn-primary" id="btn-submit" type="button" disabled>啟動愛語檢查器・送出拆彈</button>
+      </div>
+
+      <!-- 驗算結果容器 -->
+      <div id="feedback-area" style="display: none;">
+        <section class="feedback-panel" id="feedback-panel">
+          <div class="lights-row">
+            <div class="light-item" id="light-zhen">
+              <div class="light-dot"></div>
+              <span class="light-name">真</span>
+              <span class="light-sub">真實</span>
+            </div>
+            <div class="light-item" id="light-shan">
+              <div class="light-dot"></div>
+              <span class="light-name">善</span>
+              <span class="light-sub">善意</span>
+            </div>
+            <div class="light-item" id="light-shi">
+              <div class="light-dot"></div>
+              <span class="light-name">適</span>
+              <span class="light-sub">適時</span>
+            </div>
+            <div class="light-item" id="light-yi">
+              <div class="light-dot"></div>
+              <span class="light-name">益</span>
+              <span class="light-sub">有益</span>
+            </div>
+          </div>
+
+          <span class="verdict-badge" id="verdict-badge">完美拆除</span>
+
+          <div class="os-box">
+            <span class="os-label">💬 對方真實 OS</span>
+            <div id="feedback-os"></div>
+          </div>
+
+          <div class="delta-chips" id="delta-chips"></div>
+
+          <div class="analysis-box">
+            <span class="analysis-title">📌 四攝節能解析</span>
+            <div id="feedback-analysis"></div>
+          </div>
+        </section>
+
+        <button class="btn-primary" id="btn-next" type="button">前往下一關</button>
+      </div>
+    </main>
+
+    <!-- 畫面 3：凌晨 1:30 宿舍床邊結算 -->
+    <main class="screen" id="screen-settlement">
+      <div class="night-card">
+        <div class="night-time">01:30 AM・宿舍床邊</div>
+        <h2 class="night-title">睡前結算時刻</h2>
+        <p class="night-desc" id="night-desc"></p>
+
+        <div class="ledger-paper" id="ledger-paper">
+          <strong id="ledger-paper-title">📓 你的人情帳本</strong>
+          <p id="ledger-paper-text" style="margin-top: 6px;"></p>
+        </div>
+
+        <div class="pond-ripple-wrap" id="pond-ripple">
+          <div class="ripple-circle"></div>
+          <p class="ripple-quote">「雁來潭中有影，雁去潭不留影。」</p>
+          <p class="ripple-sub">事情過了，心也跟著下班。現在安心去睡吧。</p>
+        </div>
+
+        <button class="btn-tear" id="btn-tear" type="button">撕掉人情帳本・讓心下班</button>
+        <button class="btn-primary btn-gold" id="btn-to-report" type="button" style="display: none;">查看最終診斷報告</button>
+      </div>
+    </main>
+
+    <!-- 畫面 4：最終診斷報告卡 -->
+    <main class="screen" id="screen-report">
+      <div class="report-card">
+        <span class="report-badge">社交節能診斷書</span>
+        <h2 class="report-title" id="rep-title">稱號載入中</h2>
+        <div class="report-desc" id="rep-desc"></div>
+
+        <div class="stats-grid">
+          <div class="stat-cell">
+            <span class="stat-val" id="rep-energy">0%</span>
+            <span class="stat-lbl">最終電量</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-val" id="rep-safety">0%</span>
+            <span class="stat-lbl">對方安心度</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-val" id="rep-ledger">0 頁</span>
+            <span class="stat-lbl">累積帳本</span>
+          </div>
+        </div>
+
+        <div class="lights-summary">
+          <div class="light-sum-cell">真 <span id="sum-zhen">0</span>/<span class="sum-total">4</span></div>
+          <div class="light-sum-cell">善 <span id="sum-shan">0</span>/<span class="sum-total">4</span></div>
+          <div class="light-sum-cell">適 <span id="sum-shi">0</span>/<span class="sum-total">4</span></div>
+          <div class="light-sum-cell">益 <span id="sum-yi">0</span>/<span class="sum-total">4</span></div>
+        </div>
+
+        <div class="played-list" id="played-list"></div>
+
+        <div class="quote-box" id="rep-quote">
+          「少一點『我一定要怎樣』，多一點『我願意看見你』。」
+        </div>
+      </div>
+
+      <div class="action-stack">
+        <button class="btn-primary" id="btn-copy" type="button">📋 複製戰績文字</button>
+        <button class="btn-secondary" id="btn-restart" type="button">🔄 換 4 個新情境・再玩一次</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- 節能小抄彈窗 -->
+  <div class="modal-backdrop" id="modal-cheat">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📖 社交節能小抄</h3>
+        <button class="btn-close" id="btn-close-cheat" type="button" aria-label="關閉">×</button>
+      </div>
+      <div class="cheat-item">
+        <strong>1. 無畏施（最高級的破冰）</strong>
+        讓一個人在你旁邊不必一直防衛自己。放柔眼神、主動拉開椅子、允許沉默，比硬找話題更省電。
+      </div>
+      <div class="cheat-item">
+        <strong>2. 三輪體空（撕掉人情帳本）</strong>
+        給出善意，但把「我幫了你、你應該回報」的帳本放開。善意留下，債權不留。
+      </div>
+      <div class="cheat-item">
+        <strong>3. 愛語三層次</strong>
+        • 慰喻語：先接住感受，忍住急著修理問題的衝動。<br>
+        • 慶悅語：跳過空泛吹捧，只講具體觀察到的細節。<br>
+        • 勝益語：客觀事實＋表達難處＋具體方案，溫柔設下界線。
+      </div>
+      <div class="cheat-item">
+        <strong>4. 社恐友善版愛語三步驟</strong>
+        ① 說出聽見的感受 → ② 先停下來不急著處理 → ③ 詢問對方現在需要什麼。
+      </div>
+      <div class="cheat-item">
+        <strong>5. 四盞檢查燈：真・善・適・益</strong>
+        真實嗎？出於善意嗎？現在適合說嗎？對眼前的人有幫助嗎？
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕提示 Toast -->
+  <div class="toast" id="toast">已複製戰績文字！</div>
+
+  <!-- 附屬題庫與核心引擎（免建置、支援 GitHub Pages 與本機直接開啟） -->
+  <script src="js/scenarios-1.js"></script>
+  <script src="js/scenarios-2.js"></script>
+  <script src="js/scenarios-3.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
