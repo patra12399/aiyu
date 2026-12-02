@@ -57,11 +57,51 @@ body {
 }
 
 /* =========================================
+   頂部三版本情境分頁列 (Mode Tabs)
+   ========================================= */
+.mode-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px 12px;
+  background: rgba(242, 234, 220, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.mode-tab {
+  padding: 8px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--twilight-mid);
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.mode-tab:hover {
+  border-color: var(--twilight-mid);
+}
+
+.mode-tab.active {
+  color: #FFFFFF;
+  background: var(--twilight-dark);
+  border-color: var(--twilight-dark);
+  box-shadow: 0 3px 10px rgba(47, 65, 84, 0.16);
+}
+
+/* =========================================
    HUD 頂部狀態列
    ========================================= */
 .hud {
   position: sticky;
-  top: 0;
+  top: 56px;
   z-index: 20;
   background: rgba(242, 234, 220, 0.94);
   backdrop-filter: blur(8px);

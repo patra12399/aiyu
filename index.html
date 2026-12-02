@@ -8,6 +8,13 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- 頂部三版本情境分頁列 -->
+    <nav class="mode-tabs" id="mode-tabs" aria-label="情境版本切換">
+      <button class="mode-tab active" type="button" data-mode="campus">🎓 大學生版</button>
+      <button class="mode-tab" type="button" data-mode="work">💼 社會人版</button>
+      <button class="mode-tab" type="button" data-mode="family">🏡 家庭版</button>
+    </nav>
+
     <!-- 頂部狀態列 (遊戲中顯示) -->
     <header class="hud" id="hud" style="display: none;">
       <div class="hud-top">
@@ -42,14 +49,14 @@
     <!-- 畫面 1：首頁 -->
     <main class="screen active" id="screen-start">
       <div class="hero-card">
-        <div class="hero-icon">🧨</div>
-        <span class="hero-tag">社恐生存機制 × 四攝法實戰</span>
+        <div class="hero-icon" id="hero-icon">🎓</div>
+        <span class="hero-tag" id="hero-tag">大學生版 × 四攝法實戰</span>
         <h1 class="hero-title">愛語檢查器：拆除對話地雷</h1>
-        <p class="hero-sub">高共鳴不一定需要高字數。<br>收錄 30 個校園與日常現場，每次隨機抽選 4 關挑戰。</p>
+        <p class="hero-sub" id="hero-sub">高共鳴不一定需要高字數。<br>收錄 30 個校園日常現場，每次隨機抽選 4 關挑戰。</p>
         <ul class="intro-rules">
           <li><strong>雙卡拆彈</strong>：每關依序挑選「觀察鏡頭卡」與「後續行動卡」，組出你的真實應對。</li>
           <li><strong>小心似是而非</strong>：每步從 6 張備選牌中抽出 4 張——除了最佳愛語，還混有「好笑但沒什麼用」與「乍聽可以卻暗含雷」的選項。</li>
-          <li><strong>四燈驗算</strong>：送出後以【真、善、適、益】四盞燈即時驗算，凌晨一點半還會結算你的隱形人情帳本。</li>
+          <li><strong>四燈驗算</strong>：送出後以【真、善、適、益】四盞燈即時驗算，睡前還會結算你的隱形人情帳本。</li>
         </ul>
         <button class="btn-primary" id="btn-start" type="button">隨機抽選 4 關・開始拆彈</button>
         <p class="pool-hint" id="pool-hint">題庫載入中...</p>
@@ -146,10 +153,10 @@
       </div>
     </main>
 
-    <!-- 畫面 3：凌晨 1:30 宿舍床邊結算 -->
+    <!-- 畫面 3：睡前結算 -->
     <main class="screen" id="screen-settlement">
       <div class="night-card">
-        <div class="night-time">01:30 AM・宿舍床邊</div>
+        <div class="night-time" id="night-time">01:30 AM・宿舍床邊</div>
         <h2 class="night-title">睡前結算時刻</h2>
         <p class="night-desc" id="night-desc"></p>
 
@@ -172,7 +179,7 @@
     <!-- 畫面 4：最終診斷報告卡 -->
     <main class="screen" id="screen-report">
       <div class="report-card">
-        <span class="report-badge">社交節能診斷書</span>
+        <span class="report-badge" id="rep-badge">社交節能診斷書</span>
         <h2 class="report-title" id="rep-title">稱號載入中</h2>
         <div class="report-desc" id="rep-desc"></div>
 
@@ -247,10 +254,22 @@
   <!-- 輕提示 Toast -->
   <div class="toast" id="toast">已複製戰績文字！</div>
 
-  <!-- 附屬題庫與核心引擎（免建置、支援 GitHub Pages 與本機直接開啟） -->
-  <script src="js/scenarios-1.js"></script>
-  <script src="js/scenarios-2.js"></script>
-  <script src="js/scenarios-3.js"></script>
+  <!-- 大學生版題庫 (30 題) -->
+  <script src="js/campus-1.js"></script>
+  <script src="js/campus-2.js"></script>
+  <script src="js/campus-3.js"></script>
+
+  <!-- 社會人版題庫 (30 題) -->
+  <script src="js/work-1.js"></script>
+  <script src="js/work-2.js"></script>
+  <script src="js/work-3.js"></script>
+
+  <!-- 家庭版題庫 (30 題) -->
+  <script src="js/family-1.js"></script>
+  <script src="js/family-2.js"></script>
+  <script src="js/family-3.js"></script>
+
+  <!-- 核心遊戲引擎 -->
   <script src="js/game.js"></script>
 </body>
 </html>

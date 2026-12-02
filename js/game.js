@@ -1,6 +1,7 @@
 /* =========================================
-   《愛語檢查器：拆除對話地雷》核心遊戲引擎
-   - 30 題完整題庫，每次隨機抽取 4 關（均衡跨主題且避開上局題目）
+   《愛語檢查器：拆除對話地雷》多版本核心遊戲引擎
+   - 支援三大情境版本分頁：大學生版 (campus)、社會人版 (work)、家庭版 (family)
+   - 每版本 30 題完整題庫，每次隨機抽取 4 關（均衡跨主題且各版獨立避開上局題目）
    - 每步後台 6 張備選牌，每次動態抽出 4 張給玩家：
      1 張必出最佳愛語牌 (best)
      + 1 張隨機「好笑但沒什麼用」牌 (funny)
@@ -12,14 +13,48 @@
   const ROUNDS_PER_GAME = 4;
   const INITIAL_ENERGY = 70;
   const INITIAL_SAFETY = 50;
-  const ALL_SCENARIOS = window.AIYU_SCENARIOS || [];
+  const DATA = window.AIYU_DATA || { campus: [], work: [], family: [] };
+
+  const MODE_META = {
+    campus: {
+      name: "大學生版",
+      icon: "🎓",
+      tag: "大學生版 × 四攝法實戰",
+      subHTML: "高共鳴不一定需要高字數。<br>收錄 30 個校園日常現場，每次隨機抽選 4 關挑戰。",
+      nightTime: "01:30 AM・宿舍床邊",
+      nightNextBtn: "結束今天・回到宿舍床邊",
+      nightDescDebt: "外面的對話與聚會早就散場了，宿舍燈也關了，但你躺在床上翻來覆去，腦海裡還在重播剛才的互動…",
+      nightDescClean: "今天隨機遇到的 4 場校園互動全部結束。你沒有偷偷記下任何一筆人情債，心裡清爽得像洗完熱水澡。"
+    },
+    work: {
+      name: "社會人版",
+      icon: "💼",
+      tag: "社會人版 × 職場節能實戰",
+      subHTML: "職場不用演成八面玲瓏。<br>收錄 30 個辦公室與下班現場，每次隨機抽選 4 關挑戰。",
+      nightTime: "11:45 PM・加班後的客廳沙發",
+      nightNextBtn: "結束今天・回到客廳沙發",
+      nightDescDebt: "早就打卡下班回家了，公司燈也關了，但你靠在沙發上刷著手機，腦海裡還在反覆重播今天與同事主管的對話…",
+      nightDescClean: "今天隨機遇到的 4 場職場互動全部結束。你沒有把工作情緒跟人情債帶回家，心裡清爽得像準時打卡下班。"
+    },
+    family: {
+      name: "家庭版",
+      icon: "🏡",
+      tag: "家庭版 × 親情邊界實戰",
+      subHTML: "最親近的人，更需要不刺耳的實話。<br>收錄 30 個伴侶、親子與長輩現場，每次隨機抽選 4 關挑戰。",
+      nightTime: "11:30 PM・家人都睡後的安靜客廳",
+      nightNextBtn: "結束今天・回到安靜客廳",
+      nightDescDebt: "家裡已經安靜下來了，但你躺在枕頭上心裡還在算著剛剛那幾句話與人情往來，越想越難入睡…",
+      nightDescClean: "今天隨機遇到的 4 場家庭互動全部結束。你給出了真實的關心也守住了界線，心裡安穩沒有留下一筆親情帳本。"
+    }
+  };
 
   /* =========================================
      遊戲狀態管理 (Game State)
      ========================================= */
   const state = {
+    currentMode: "campus",
     sessionLevels: [],
-    lastPlayedIds: [],
+    lastPlayedByMode: { campus: [], work: [], family: [] },
     levelIndex: 0,
     energy: INITIAL_ENERGY,
     safety: INITIAL_SAFETY,
@@ -35,6 +70,12 @@
      DOM 元素快取
      ========================================= */
   const el = {
+    modeTabs: document.querySelectorAll(".mode-tab"),
+    heroIcon: document.getElementById("hero-icon"),
+    heroTag: document.getElementById("hero-tag"),
+    heroSub: document.getElementById("hero-sub"),
+    poolHint: document.getElementById("pool-hint"),
+
     hud: document.getElementById("hud"),
     hudStage: document.getElementById("hud-stage"),
     hudLedger: document.getElementById("hud-ledger"),
@@ -42,7 +83,6 @@
     barEnergy: document.getElementById("bar-energy"),
     valSafety: document.getElementById("val-safety"),
     barSafety: document.getElementById("bar-safety"),
-    poolHint: document.getElementById("pool-hint"),
 
     screens: {
       start: document.getElementById("screen-start"),
@@ -79,6 +119,7 @@
     feedbackAnalysis: document.getElementById("feedback-analysis"),
     btnNext: document.getElementById("btn-next"),
 
+    nightTime: document.getElementById("night-time"),
     nightDesc: document.getElementById("night-desc"),
     ledgerPaper: document.getElementById("ledger-paper"),
     ledgerPaperTitle: document.getElementById("ledger-paper-title"),
@@ -87,6 +128,7 @@
     btnTear: document.getElementById("btn-tear"),
     btnToReport: document.getElementById("btn-to-report"),
 
+    repBadge: document.getElementById("rep-badge"),
     repTitle: document.getElementById("rep-title"),
     repDesc: document.getElementById("rep-desc"),
     repEnergy: document.getElementById("rep-energy"),
@@ -104,7 +146,7 @@
   };
 
   /* =========================================
-     工具函式、智慧抽題與 6 抽 4 抽牌邏輯
+     工具函式、版本切換與 6 抽 4 抽牌邏輯
      ========================================= */
   function clamp(val, min, max) {
     return Math.max(min, Math.min(max, val));
@@ -119,10 +161,33 @@
     return copy;
   }
 
-  // 從三大主題池均衡隨機抽取 4 題，並優先避開上一局剛玩過的題目
+  function getCurrentPool() {
+    return DATA[state.currentMode] || [];
+  }
+
+  function switchMode(mode) {
+    if (!MODE_META[mode]) return;
+    state.currentMode = mode;
+
+    el.modeTabs.forEach(tab => {
+      tab.classList.toggle("active", tab.dataset.mode === mode);
+    });
+
+    const meta = MODE_META[mode];
+    const pool = getCurrentPool();
+    el.heroIcon.textContent = meta.icon;
+    el.heroTag.textContent = meta.tag;
+    el.heroSub.innerHTML = meta.subHTML;
+    el.poolHint.textContent = `目前【${meta.name}】題庫共 ${pool.length} 個情境（每步 6 張備選牌隨機抽 4 張）`;
+
+    showScreen("start");
+  }
+
   function pickRandomScenarios(count) {
-    const freshPool = ALL_SCENARIOS.filter(s => !state.lastPlayedIds.includes(s.id));
-    const source = freshPool.length >= count ? freshPool : ALL_SCENARIOS;
+    const pool = getCurrentPool();
+    const lastIds = state.lastPlayedByMode[state.currentMode] || [];
+    const freshPool = pool.filter(s => !lastIds.includes(s.id));
+    const source = freshPool.length >= count ? freshPool : pool;
 
     const pools = ["empathy", "boundary", "presence"];
     const picked = [];
@@ -146,7 +211,7 @@
     return shuffleArray(picked);
   }
 
-  // 後台 6 張備選牌 → 每次呈現 4 張：必出 1 張 best + 隨機 1 張 funny + 隨機 2 張 subtle，並打亂順序
+  // 後台 6 張備選牌 → 每次呈現 4 張：必出 1 張 best + 隨機 1 張 funny + 隨機 2 張 subtle
   function drawHandCards(cards) {
     const bestCards = cards.filter(c => c.role === "best");
     const funnyCards = shuffleArray(cards.filter(c => c.role === "funny"));
@@ -157,7 +222,6 @@
     if (funnyCards.length > 0) hand.push(funnyCards[0]);
     hand.push(...subtleCards.slice(0, 2));
 
-    // 防呆補齊至 4 張（若未來自訂題庫未滿配比）
     if (hand.length < 4) {
       const used = new Set(hand.map(c => c.id));
       const extras = shuffleArray(cards.filter(c => !used.has(c.id)));
@@ -301,7 +365,6 @@
     state.ledger += ledgerDelta;
     updateHUD();
 
-    // 細膩評語判定：涵蓋完美、搞笑歪樓、溫和微漏電、暗藏帳本、踩中暗雷
     let verdictText = "";
     let verdictClass = "";
     let panelAnim = "";
@@ -336,7 +399,6 @@
       panelAnim = "shake";
     }
 
-    // 組合對方真實 OS
     const scoreA = a.lights.zhen + a.lights.shan + a.lights.shi + a.lights.yi;
     const scoreB = b.lights.zhen + b.lights.shan + b.lights.shi + b.lights.yi;
     let combinedOs = "";
@@ -386,9 +448,10 @@
       addDeltaChip(`📓 隱形帳本 +${ledgerDelta} 頁`, "neg");
     }
 
+    const meta = MODE_META[state.currentMode];
     el.btnNext.textContent = (state.levelIndex < state.sessionLevels.length - 1)
       ? "前往下一關"
-      : "結束今天・回到宿舍床邊";
+      : meta.nightNextBtn;
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -401,10 +464,12 @@
   }
 
   /* =========================================
-     凌晨 1:30 宿舍床邊結算
+     睡前結算
      ========================================= */
   function enterSettlement() {
     showScreen("settlement");
+    const meta = MODE_META[state.currentMode];
+    el.nightTime.textContent = meta.nightTime;
 
     el.ledgerPaper.classList.remove("torn");
     el.ledgerPaper.style.display = "block";
@@ -415,24 +480,26 @@
     if (state.ledger > 0) {
       const tax = state.ledger * 8;
       state.energy = clamp(state.energy - tax, 0, 100);
-      el.nightDesc.textContent = "外面的對話與聚會早就散場了，燈也關了，但你躺在床上翻來覆去，腦海裡還在重播剛才的互動…";
+      el.nightDesc.textContent = meta.nightDescDebt;
       el.ledgerPaperTitle.textContent = `📓 觸發「帳本反噬稅」（累積 ${state.ledger} 頁）`;
-      el.ledgerPaperText.textContent = `傘已經收起來了，你的心還在撐著！凌晨一點半翻來覆去對帳，社交電量額外扣除 ${tax}%（目前剩餘 ${state.energy}%）。`;
+      el.ledgerPaperText.textContent = `傘已經收起來了，你的心還在撐著！睡前翻來覆去對帳，社交電量額外扣除 ${tax}%（目前剩餘 ${state.energy}%）。`;
       el.btnTear.textContent = "撕掉人情帳本・讓心下班";
     } else {
-      el.nightDesc.textContent = `今天隨機遇到的 ${state.sessionLevels.length} 場互動全部結束。你沒有偷偷記下任何一筆人情債，心裡清爽得像洗完熱水澡。`;
+      el.nightDesc.textContent = meta.nightDescClean;
       el.ledgerPaperTitle.textContent = "✨ 零帳本達成";
-      el.ledgerPaperText.textContent = "給出去的善意已經圓滿，不用在半夜兩點爬起來對帳。輕輕點一下，讓今天的心情徹底下班。";
+      el.ledgerPaperText.textContent = "給出去的善意已經圓滿，不用在半夜爬起來對帳。輕輕點一下，讓今天的心情徹底下班。";
       el.btnTear.textContent = "輕輕放手・讓心下班";
     }
   }
 
   /* =========================================
-     最終診斷報告 (6 種結局稱號，含搞笑稱號)
+     最終診斷報告 (6 種結局稱號)
      ========================================= */
   function showFinalReport() {
     showScreen("report");
 
+    const meta = MODE_META[state.currentMode];
+    const pool = getCurrentPool();
     const total = state.sessionLevels.length || ROUNDS_PER_GAME;
     const e = state.energy;
     const s = state.safety;
@@ -469,6 +536,7 @@
       quote = "「現在，我能不能讓眼前這個人稍微自在一點？」";
     }
 
+    el.repBadge.textContent = `${meta.icon} ${meta.name}・社交節能診斷書`;
     el.repTitle.textContent = title;
     el.repDesc.textContent = desc;
     el.repEnergy.textContent = `${e}%`;
@@ -485,12 +553,12 @@
       .map(lv => `<span class="played-tag">#${String(lv.id).padStart(2, "0")} ${lv.title.replace(/[《》]/g, "")}</span>`)
       .join("");
     el.playedList.innerHTML = `
-      <strong>🎲 本局隨機抽到的 ${total} 個情境（全題庫共 ${ALL_SCENARIOS.length} 題）：</strong>
+      <strong>🎲 本局【${meta.name}】隨機抽到的 ${total} 個情境（該版共 ${pool.length} 題）：</strong>
       <div class="played-tags">${tagsHTML}</div>
     `;
 
     state.reportText =
-      `【愛語檢查器：拆除對話地雷】我的社交節能診斷：\n` +
+      `【愛語檢查器・${meta.name}】我的社交節能診斷：\n` +
       `稱號：${title}\n` +
       `🔋 最終電量：${e}% ｜ 🕊️ 對方安心度：${s}% ｜ 📓 累積帳本：${l} 頁\n` +
       `✨ 四燈命中：真 ${h.zhen}/${total}・善 ${h.shan}/${total}・適 ${h.shi}/${total}・益 ${h.yi}/${total}\n` +
@@ -502,7 +570,7 @@
      ========================================= */
   function startNewSession() {
     state.sessionLevels = pickRandomScenarios(ROUNDS_PER_GAME);
-    state.lastPlayedIds = state.sessionLevels.map(s => s.id);
+    state.lastPlayedByMode[state.currentMode] = state.sessionLevels.map(s => s.id);
     state.levelIndex = 0;
     state.energy = INITIAL_ENERGY;
     state.safety = INITIAL_SAFETY;
@@ -517,9 +585,16 @@
   }
 
   function init() {
-    if (el.poolHint) {
-      el.poolHint.textContent = `題庫共 ${ALL_SCENARIOS.length} 個情境（每步 6 張備選牌隨機抽 4 張）`;
-    }
+    el.modeTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.mode;
+        if (target !== state.currentMode || !el.screens.start.classList.contains("active")) {
+          switchMode(target);
+        }
+      });
+    });
+
+    switchMode("campus");
 
     document.getElementById("btn-start").addEventListener("click", startNewSession);
     document.getElementById("btn-restart").addEventListener("click", startNewSession);
