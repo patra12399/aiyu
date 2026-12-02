@@ -1,7 +1,10 @@
 /* =========================================
    《愛語檢查器：拆除對話地雷》核心遊戲引擎
-   - 支援 30 題完整題庫，每次隨機抽取 4 關（均衡跨主題且避開上局題目）
-   - 支援「似是而非」微漏電灰色牌與細膩四燈驗算
+   - 30 題完整題庫，每次隨機抽取 4 關（均衡跨主題且避開上局題目）
+   - 每步後台 6 張備選牌，每次動態抽出 4 張給玩家：
+     1 張必出最佳愛語牌 (best)
+     + 1 張隨機「好笑但沒什麼用」牌 (funny)
+     + 2 張隨機「乍聽可以卻暗含雷」牌 (subtle)
    ========================================= */
 (function () {
   "use strict";
@@ -21,6 +24,7 @@
     energy: INITIAL_ENERGY,
     safety: INITIAL_SAFETY,
     ledger: 0,
+    funnyCount: 0,
     selectedA: null,
     selectedB: null,
     lightHits: { zhen: 0, shan: 0, shi: 0, yi: 0 },
@@ -100,7 +104,7 @@
   };
 
   /* =========================================
-     工具函式與智慧抽題
+     工具函式、智慧抽題與 6 抽 4 抽牌邏輯
      ========================================= */
   function clamp(val, min, max) {
     return Math.max(min, Math.min(max, val));
@@ -124,7 +128,6 @@
     const picked = [];
     const pickedIds = new Set();
 
-    // 先從三大主題各抽 1 題，確保每局都有安慰、界線、破冰／放手的多元體驗
     pools.forEach(poolName => {
       const candidates = shuffleArray(source.filter(s => s.pool === poolName && !pickedIds.has(s.id)));
       if (candidates.length > 0 && picked.length < count) {
@@ -133,7 +136,6 @@
       }
     });
 
-    // 剩餘名額從全體未選題庫中隨機補足
     const remaining = shuffleArray(source.filter(s => !pickedIds.has(s.id)));
     while (picked.length < count && remaining.length > 0) {
       const next = remaining.shift();
@@ -142,6 +144,29 @@
     }
 
     return shuffleArray(picked);
+  }
+
+  // 後台 6 張備選牌 → 每次呈現 4 張：必出 1 張 best + 隨機 1 張 funny + 隨機 2 張 subtle，並打亂順序
+  function drawHandCards(cards) {
+    const bestCards = cards.filter(c => c.role === "best");
+    const funnyCards = shuffleArray(cards.filter(c => c.role === "funny"));
+    const subtleCards = shuffleArray(cards.filter(c => c.role === "subtle"));
+
+    const hand = [];
+    if (bestCards.length > 0) hand.push(bestCards[0]);
+    if (funnyCards.length > 0) hand.push(funnyCards[0]);
+    hand.push(...subtleCards.slice(0, 2));
+
+    // 防呆補齊至 4 張（若未來自訂題庫未滿配比）
+    if (hand.length < 4) {
+      const used = new Set(hand.map(c => c.id));
+      const extras = shuffleArray(cards.filter(c => !used.has(c.id)));
+      while (hand.length < 4 && extras.length > 0) {
+        hand.push(extras.shift());
+      }
+    }
+
+    return shuffleArray(hand);
   }
 
   function showScreen(name) {
@@ -189,8 +214,8 @@
     el.feedbackArea.style.display = "none";
 
     updatePreviewSlots();
-    renderCardList(el.listA, shuffleArray(lv.cardsA), "A");
-    renderCardList(el.listB, shuffleArray(lv.cardsB), "B");
+    renderCardList(el.listA, drawHandCards(lv.cardsA), "A");
+    renderCardList(el.listB, drawHandCards(lv.cardsB), "B");
     updateHUD();
   }
 
@@ -265,13 +290,18 @@
     const energyDelta = a.energy + b.energy;
     const safetyDelta = a.safety + b.safety;
     const ledgerDelta = a.ledger + b.ledger;
+    const pickedFunny = (a.role === "funny" || b.role === "funny");
+    const bothFunny = (a.role === "funny" && b.role === "funny");
+
+    if (a.role === "funny") state.funnyCount++;
+    if (b.role === "funny") state.funnyCount++;
 
     state.energy = clamp(state.energy + energyDelta, 0, 100);
     state.safety = clamp(state.safety + safetyDelta, 0, 100);
     state.ledger += ledgerDelta;
     updateHUD();
 
-    // 細膩五段判定：涵蓋完美、好像也對的溫和過關、驚險、帳本陷阱、引爆地雷
+    // 細膩評語判定：涵蓋完美、搞笑歪樓、溫和微漏電、暗藏帳本、踩中暗雷
     let verdictText = "";
     let verdictClass = "";
     let panelAnim = "";
@@ -284,29 +314,39 @@
       verdictText = "✨ 完美拆除・高共鳴節能";
       verdictClass = "verdict-perfect";
       panelAnim = "glow";
+    } else if (bothFunny) {
+      verdictText = "🃏 全場笑翻・但問題還在原地";
+      verdictClass = "verdict-funny";
+      panelAnim = "";
+    } else if (pickedFunny && failCount <= 1) {
+      verdictText = "🃏 氣氛搞笑・但好像沒幫到忙";
+      verdictClass = "verdict-funny";
+      panelAnim = "";
     } else if (failCount === 0 && passCount >= 2) {
-      verdictText = "🌤️ 溫和過關・微幅漏電";
+      verdictText = "🌤️ 乍聽不錯・微幅漏電";
       verdictClass = "verdict-warm";
       panelAnim = "";
     } else if (failCount <= 1 && passCount >= 1) {
-      verdictText = "⚡ 驚險過關・略踩邊界";
+      verdictText = "⚡ 驚險過關・暗藏微雷";
       verdictClass = "verdict-ok";
       panelAnim = "";
     } else {
-      verdictText = "💥 觸發對話地雷";
+      verdictText = "💥 踩中隱形對話地雷";
       verdictClass = "verdict-mine";
       panelAnim = "shake";
     }
 
-    // 組合對方真實 OS（依兩張牌的嚴重程度取最貼切的反應）
+    // 組合對方真實 OS
     const scoreA = a.lights.zhen + a.lights.shan + a.lights.shi + a.lights.yi;
     const scoreB = b.lights.zhen + b.lights.shan + b.lights.shi + b.lights.yi;
     let combinedOs = "";
 
-    if (passCount === 4 || failCount === 0) {
+    if (passCount === 4 || failCount === 0 || bothFunny) {
       combinedOs = `${a.os} ${b.os}`;
     } else if (ledgerDelta >= 2) {
       combinedOs = (b.ledger >= a.ledger) ? b.os : a.os;
+    } else if (pickedFunny && failCount <= 1) {
+      combinedOs = (a.role === "funny") ? a.os : b.os;
     } else if (scoreA <= scoreB) {
       combinedOs = a.os;
     } else {
@@ -388,7 +428,7 @@
   }
 
   /* =========================================
-     最終診斷報告 (5 種結局稱號，適配 4 關制)
+     最終診斷報告 (6 種結局稱號，含搞笑稱號)
      ========================================= */
   function showFinalReport() {
     showScreen("report");
@@ -405,8 +445,12 @@
 
     if (e >= 68 && s >= 75 && l <= 1) {
       title = "【雁過寒潭・節能大宗師】";
-      desc = "你深諳四攝法的省電精髓！即使面對似是而非的灰色選項，也能把鏡頭溫柔轉向眼前的人，給出精準又低耗能的回應，給完就瀟灑放手。跟你相處不用武裝，你自己也能保有滿滿電量。";
+      desc = "你深諳四攝法的省電精髓！即使面對乍聽很合理的暗雷與搞笑誘餌，也能把鏡頭溫柔轉向眼前的人，給出精準又低耗能的回應，給完就瀟灑放手。跟你相處不用武裝，你自己也能保有滿滿電量。";
       quote = "「少一點『我一定要怎樣』，多一點『我願意看見你』。」";
+    } else if (state.funnyCount >= 4) {
+      title = "【冷面笑匠・歪樓氣氛組】";
+      desc = "你超會用幽默感化解尷尬，跟你聊天絕對不會冷場！只是笑完之後，對方真正的心情或界線偶爾還是留在原地。下次搞笑完不妨多補一句真誠的看見，共鳴度會立刻翻倍！";
+      quote = "「高共鳴不一定需要很會講梗，準確看見眼前的人就夠了。」";
     } else if (l >= 3) {
       title = "【人情帳本・資深會計長】";
       desc = "你其實非常體貼善良，總想讓現場每個人都舒服，卻不小心把善意變成了期貨交易。表面維持了和平，心裡那本隱形帳本卻把你的電量悄悄榨乾。試著幫完就放手，把對帳的力氣留給自己吧！";
@@ -421,7 +465,7 @@
       quote = "「拒絕一個邀約，不等於拒絕這個人。」";
     } else {
       title = "【見習愛語・微光練習生】";
-      desc = "你正在把自拍鏡頭轉出去的路上！偶爾還是會被「好像也可以」的慣性回覆或背景監控干擾，但你已經開始看見眼前這個人真正的需求。多換幾組情境練習『真、善、適、益』，會越來越順手。";
+      desc = "你正在把自拍鏡頭轉出去的路上！偶爾還是會被「乍聽也可以」的慣性回覆或搞笑選項帶偏，但你已經開始看見眼前這個人真正的需求。多換幾組情境練習『真、善、適、益』，會越來越順手。";
       quote = "「現在，我能不能讓眼前這個人稍微自在一點？」";
     }
 
@@ -437,7 +481,6 @@
     document.querySelectorAll(".sum-total").forEach(n => { n.textContent = total; });
     el.repQuote.textContent = quote;
 
-    // 顯示本次抽到的 4 個情境回顧
     const tagsHTML = state.sessionLevels
       .map(lv => `<span class="played-tag">#${String(lv.id).padStart(2, "0")} ${lv.title.replace(/[《》]/g, "")}</span>`)
       .join("");
@@ -464,6 +507,7 @@
     state.energy = INITIAL_ENERGY;
     state.safety = INITIAL_SAFETY;
     state.ledger = 0;
+    state.funnyCount = 0;
     state.selectedA = null;
     state.selectedB = null;
     state.lightHits = { zhen: 0, shan: 0, shi: 0, yi: 0 };
@@ -474,7 +518,7 @@
 
   function init() {
     if (el.poolHint) {
-      el.poolHint.textContent = `目前題庫已載入 ${ALL_SCENARIOS.length} 個情境・每次隨機抽出 ${ROUNDS_PER_GAME} 關`;
+      el.poolHint.textContent = `題庫共 ${ALL_SCENARIOS.length} 個情境（每步 6 張備選牌隨機抽 4 張）`;
     }
 
     document.getElementById("btn-start").addEventListener("click", startNewSession);

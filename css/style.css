@@ -636,6 +636,7 @@ body {
 .verdict-ok { background: var(--gold-bg); color: #8A6B32; }
 .verdict-mine { background: var(--mine-red-bg); color: var(--mine-red-dark); }
 .verdict-ledger { background: #EFE6F2; color: #6B4C7A; }
+.verdict-funny { background: #E6EFF5; color: #2F5B78; }
 
 .os-box {
   background: var(--card-bg);
