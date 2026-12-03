@@ -97,7 +97,7 @@ window.AIYU_DATA.campus.push(
       {
         "id": "1A6",
         "role": "subtle",
-        "text": "「懂你，我前幾天心情很煩也跑去買炸雞，結果吃完反而覺得更空虛。」",
+        "text": "「懂你，我前幾天心情很煩也跑去買炸杏鮑菇，結果吃完反而覺得更空虛。」",
         "lights": {
           "zhen": 2,
           "shan": 1,
@@ -1156,7 +1156,7 @@ window.AIYU_DATA.campus.push(
       {
         "id": "6B2",
         "role": "funny",
-        "text": "「走啦，我們現在去吃宵夜，用兩塊雞排的熱量把剛才那五秒的記憶覆蓋掉。」",
+        "text": "「走啦，我們現在去吃宵夜，用兩份炸杏鮑菇的熱量把剛才那五秒的記憶覆蓋掉。」",
         "lights": {
           "zhen": 1,
           "shan": 2,
@@ -1377,7 +1377,7 @@ window.AIYU_DATA.campus.push(
       {
         "id": "7B3",
         "role": "funny",
-        "text": "「要不要趁現在半夜點一份大份鹽酥雞？聽說蒜片可以有效驅散寂寞感。」",
+        "text": "「要不要趁現在半夜點一份大份鹽酥杏鮑菇？聽說九層塔香氣可以有效驅散寂寞感。」",
         "lights": {
           "zhen": 1,
           "shan": 2,

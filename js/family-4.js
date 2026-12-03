@@ -59,7 +59,7 @@ window.AIYU_DATA.family.push(
       { id: "F33A2", role: "funny", text: "「毛毛平常挑食得像美食評論家，等等牠發現換處方飼料，眼神大概會超震驚喔！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 2, ledger: 0, os: "「哈哈牠一定會把碗推開瞪我啦…但我還是好擔心牠不吃。」", note: "溫柔的毛孩小幽默能稍微軟化氣氛，但焦慮感還在。" },
       { id: "F33A3", role: "funny", text: "「毛毛那麼貪吃，為了偷看我們晚餐吃什麼，牠一定會努力配合醫生乖乖吃藥的！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈希望牠為了偷看我們吃飯能更有精神！」", note: "可愛暖心的玩笑，能稍微沖淡一點害怕。" },
       { id: "F33A4", role: "subtle", text: "「狗狗十幾歲本來就差不多會開始退化啦，生老病死很自然，不要太難過！」", lights: { zhen: 2, shan: 1, shi: 0, yi: 0 }, energy: -3, safety: -8, ledger: 0, os: "「我當然知道生老病死很自然，但牠還沒走你就講這種話我好難受…」", note: "道理完全沒錯，但在剛看完診最害怕的當下說太冷酷。" },
-      { id: "F33A5", role: "subtle", text: "「之前就說過不要一直偷餵牠吃人類的食物跟肉乾，腎臟才會負擔這麼重啊！」", lights: { zhen: 2, shan: 0, shi: 0, yi: 0 }, energy: -6, safety: -11, ledger: 0, os: "「我已經夠自責難過了，你現在還怪我害牠生病…」", note: "在家人最脆弱時翻舊帳追責，殺傷力極強。" },
+      { id: "F33A5", role: "subtle", text: "「之前就說過不要一直偷餵牠吃人類的零食跟重口味食物，腎臟才會負擔這麼重啊！」", lights: { zhen: 2, shan: 0, shi: 0, yi: 0 }, energy: -6, safety: -11, ledger: 0, os: "「我已經夠自責難過了，你現在還怪我害牠生病…」", note: "在家人最脆弱時翻舊帳追責，殺傷力極強。" },
       { id: "F33A6", role: "subtle", text: "「這家獸醫看診費是不是很貴啊？處方飼料一包要多少錢，要不要多比價兩家醫院？」", lights: { zhen: 2, shan: 1, shi: 0, yi: 0 }, energy: -4, safety: -7, ledger: 0, os: "「牠生病我快嚇死了，你第一句竟然是在算醫藥費貴不貴…」", note: "焦點立刻滑向金錢比價，忽略了家人此刻滿滿的心疼。" }
     ],
     cardsB: [
@@ -151,7 +151,7 @@ window.AIYU_DATA.family.push(
       { id: "F37A6", role: "subtle", text: "「你不要氣餒嘛！我覺得你表現得比第一名還要好很多，你在我心裡永遠第一名！」", lights: { zhen: 0, shan: 2, shi: 1, yi: 0 }, energy: -2, safety: 1, ledger: 0, os: "「（其實孩子知道第一名真的厲害，過度誇張反而沒那麼真實）」", note: "不符事實的盲目誇獎，不如具體肯定他自己的進步更有力量。" }
     ],
     cardsB: [
-      { id: "F37B1", role: "best", text: "「你這幾個月就算很累還是準時練習，這份認真比獎盃還珍貴。今天先不想下次比不比，先洗把臉，晚上去吃你最愛的義大利麵！」", lights: { zhen: 2, shan: 2, shi: 2, yi: 2 }, energy: 4, safety: 10, ledger: 0, os: "「真的嗎？你沒有對我失望喔？好，我想吃奶油培根麵！」", note: "具體看見過程的努力（慶悅）＋暫緩下次決定，讓孩子安心重拾信心。" },
+      { id: "F37B1", role: "best", text: "「你這幾個月就算很累還是準時練習，這份認真比獎盃還珍貴。今天先不想下次比不比，先洗把臉，晚上去吃你最愛的義大利麵！」", lights: { zhen: 2, shan: 2, shi: 2, yi: 2 }, energy: 4, safety: 10, ledger: 0, os: "「真的嗎？你沒有對我失望喔？好，我想吃奶油野菇麵！」", note: "具體看見過程的努力（慶悅）＋暫緩下次決定，讓孩子安心重拾信心。" },
       { id: "F37B2", role: "funny", text: "「走，我們去買兩支冰淇淋，把今天的眼淚跟緊張全部冰凍起來！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈好喔，我要巧克力口味！」", note: "輕鬆可愛的轉移注意力，但少了具體肯定他這幾個月的認真。" },
       { id: "F37B3", role: "funny", text: "「這禮拜宣布為『徹底放假週』，連練習簿都放假七天不准出來見人！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「耶！太好了！」", note: "有趣又減壓，孩子會開心。" },
       { id: "F37B4", role: "subtle", text: "「別灰心，等明天心情好一點，我們一起看比賽影片找找可以進步的地方好嗎？」", lights: { zhen: 2, shan: 2, shi: 1, yi: 1 }, energy: -2, safety: 2, ledger: 0, os: "「好吧…（剛哭完還不太想看比賽影片）」", note: "語氣溫和，但略早提到看影片檢討。" },

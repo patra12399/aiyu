@@ -35,7 +35,7 @@ window.AIYU_DATA.family.push(
     cardsA: [
       { id: "F42A1", role: "best", text: "「難得週末兩個人一起吃飯，你一直看手機我有點覺得像自己在吃飯，我們把手機先放旁邊二十分鐘好好聊一下好不好？」", lights: { zhen: 2, shan: 2, shi: 2, yi: 2 }, energy: 4, safety: 10, ledger: 0, os: "「啊對不起我滑新聞滑到忘我了！手機馬上蓋起來，專心陪你吃飯！」", note: "直接說出『渴望一起吃飯的感覺』而不是罵對方沉迷手機，溫柔又有效。" },
       { id: "F42A2", role: "funny", text: "「請問你手上那支手機現在需要我幫它多盛一碗白飯嗎？感覺今晚是你們兩位在約會喔！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈吃手機的醋喔？好啦我馬上把它放一邊！」", note: "俏皮吃醋幽默滿可愛的，但有時伴侶笑完兩分鐘又順手拿起來滑。" },
-      { id: "F42A3", role: "funny", text: "「我宣布啟動餐桌無訊號結界，再滑三秒鐘你碗裡最後一塊雞肉就會自動歸我所有！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈哈別搶我雞肉，手機立刻放桌上！」", note: "搞笑可愛的提醒，氣氛很輕鬆。" },
+      { id: "F42A3", role: "funny", text: "「我宣布啟動餐桌無訊號結界，再滑三秒鐘你碗裡最後一塊炸杏鮑菇就會自動歸我所有！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈哈別搶我杏鮑菇，手機立刻放桌上！」", note: "搞笑可愛的提醒，氣氛很輕鬆。" },
       { id: "F42A4", role: "subtle", text: "「你每次吃飯都一直滑手機，根本沒在聽我講話，那我以後乾脆別跟你聊了！」", lights: { zhen: 2, shan: 0, shi: 0, yi: 0 }, energy: -8, safety: -11, ledger: 0, os: "「我剛只是在回一則公司訊息而已，幹嘛一開口就說『每次』還生氣…」", note: "氣話一出口，原本想要親密吃飯的願望瞬間變成餐桌冷戰。" },
       { id: "F42A5", role: "subtle", text: "覺得提醒了會掃興，乾脆也默默拿起手機滑，心裡卻覺得這頓飯吃得很寂寞。", lights: {"zhen":0,"shan":1,"shi":1,"yi":0}, energy: -9, safety: -7, ledger: 1, os: "「（兩個人各滑各的默默吃完一頓最冰冷的週末晚餐）」", note: "用賭氣冷漠代替表達需求，兩個人都沒得到想要的陪伴。" },
       { id: "F42A6", role: "subtle", text: "「一直邊吃飯邊看手機對胃消化很不好，而且很傷眼睛耶！」", lights: { zhen: 2, shan: 1, shi: 0, yi: 0 }, energy: -3, safety: -6, ledger: 0, os: "「好啦我知道傷眼睛，別像教官一樣唸我嘛…」", note: "不直接說『我想跟你聊天』，反而用健康說教包裝，最容易讓人反感。" }
@@ -145,7 +145,7 @@ window.AIYU_DATA.family.push(
     cardsA: [
       { id: "F47A1", role: "best", text: "先看見心裡那股酸酸的感覺，輕輕安撫自己：「爸媽只是順著親戚的話誇他，不代表我的努力沒有價值。」", lights: { zhen: 2, shan: 2, shi: 2, yi: 2 }, energy: 4, safety: 10, ledger: 0, os: "「（把自我價值從『爸媽當眾誇幾句』裡鬆開，整個人瞬間輕盈！）」", note: "無我的自由：不用靠父母每一次口頭排名，來證明自己夠不夠好。" },
       { id: "F47A2", role: "funny", text: "笑著順勢接話：「對啊我哥／我妹真的很強，所以家裡負責拿模範生獎狀的事就交給他，我負責當吉祥物！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈哪有，你也很棒啦！（氣氛輕鬆，但記得別真的委屈自己）」", note: "幽默自嘲化解尷尬，但心裡要記得真實肯定自己。" },
-      { id: "F47A3", role: "funny", text: "在心裡默默算：「太好了，既然大家焦點都在他身上，我就趁機安靜多夾兩塊我最愛的糖醋排骨！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 1, safety: 2, ledger: 0, os: "「（沒被聚光燈照到其實滿省電又吃得飽的！）」", note: "可愛的社恐轉念，輕鬆無壓。" },
+      { id: "F47A3", role: "funny", text: "在心裡默默算：「太好了，既然大家焦點都在他身上，我就趁機安靜多夾兩塊我最愛的糖醋杏鮑菇！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 1, safety: 2, ledger: 0, os: "「（沒被聚光燈照到其實滿省電又吃得飽的！）」", note: "可愛的社恐轉念，輕鬆無壓。" },
       { id: "F47A4", role: "subtle", text: "故意插話提高音量說：「欸其實我上個月也剛升職加薪，而且上週還帶爸媽去吃大餐喔！」", lights: { zhen: 2, shan: 1, shi: 0, yi: 0 }, energy: -7, safety: -4, ledger: 2, os: "「（刻意搶回聚光燈比功績，餐桌氣氛瞬間變得有點微妙）」", note: "急著在親戚面前展示功德帳本爭寵，反而讓自己更緊繃。" },
       { id: "F47A5", role: "subtle", text: "整頓飯瞬間安靜擺出微臭臉，心裡暗自決定以後過年紅包少包一點。", lights: { zhen: 1, shan: 0, shi: 0, yi: 0 }, energy: -11, safety: -7, ledger: 2, os: "「（爸媽其實只是隨口聊到，完全不知道你突然心情變差）」", note: "在心裡翻起從小到大的偏心帳本，最消耗自己的過節好心情。" },
       { id: "F47A6", role: "subtle", text: "冷冷補一句：「他哪有那麼孝順，上個月還忘記爸媽結婚紀念日呢！」", lights: { zhen: 2, shan: 0, shi: 0, yi: 0 }, energy: -7, safety: -11, ledger: 1, os: "「（當眾拆手足的台，整桌親戚瞬間鴉雀無聲超尷尬）」", note: "透過踩低手足來搶回關注，既傷手足情也讓自己顯得小氣。" }
@@ -187,7 +187,7 @@ window.AIYU_DATA.family.push(
     sender: "剛端完最後一道熱湯坐下來的家人",
     text: "平常家裡幾乎都是媽媽／伴侶在張羅三餐，今天你突然意識到自己吃了這麼多年，好像很少認真對他好好說過一次謝謝。",
     cardsA: [
-      { id: "F49A1", role: "best", text: "夾了一口菜認真說：「這道蒜炒青菜脆度剛剛好，而且你每天下班還要想菜單、顧大家營養，真的超辛苦也很謝謝你！」", lights: { zhen: 2, shan: 2, shi: 2, yi: 2 }, energy: 4, safety: 10, ledger: 0, os: "「哇突然講得這麼認真我都害羞了！聽到青菜脆度剛好超開心！」", note: "慶悅語：講出『青菜脆度＋每天想菜單』的具體細節，平凡晚餐瞬間閃閃發亮。" },
+      { id: "F49A1", role: "best", text: "夾了一口菜認真說：「這道薑絲炒青菜脆度剛剛好，而且你每天下班還要想菜單、顧大家營養，真的超辛苦也很謝謝你！」", lights: { zhen: 2, shan: 2, shi: 2, yi: 2 }, energy: 4, safety: 10, ledger: 0, os: "「哇突然講得這麼認真我都害羞了！聽到青菜脆度剛好超開心！」", note: "慶悅語：講出『青菜脆度＋每天想菜單』的具體細節，平凡晚餐瞬間閃閃發亮。" },
       { id: "F49A2", role: "funny", text: "「我宣布今天這桌菜正式獲得『家裡蹲美食指南』三顆星，主廚麻煩出來接受全桌鼓掌！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈哈好啦快趁熱吃，涼掉就掉星了！」", note: "歡樂幽默的讚美，氣氛很棒，搭配一句真誠道謝會更動人。" },
       { id: "F49A3", role: "funny", text: "「每天不用煩惱晚餐吃什麼，我大概因此多活了三年，感謝家裡的偉大餐飲總監！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈總監今天也想放假一天喔！」", note: "俏皮輕鬆，逗人開心。" },
       { id: "F49A4", role: "subtle", text: "「今天菜很好吃，謝謝你每天煮飯辛苦了！」", lights: { zhen: 2, shan: 2, shi: 1, yi: 1 }, energy: -1, safety: 4, ledger: 0, os: "「不會啦多吃一點！」", note: "簡短溫暖，若多點出具體哪道菜好吃會更有被看見的感覺。" },

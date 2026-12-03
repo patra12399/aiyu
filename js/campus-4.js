@@ -64,7 +64,7 @@ window.AIYU_DATA.campus.push(
     ],
     cardsB: [
       { id: "33B1", role: "best", text: "「但你後面一秒穩住把整段尾奏收得超漂亮，我坐台下真的覺得很有感染力！先去喝口水慶功吧！」", lights: { zhen: 2, shan: 2, shi: 2, yi: 2 }, energy: 4, safety: 10, ledger: 0, os: "「真的嗎？尾奏我有穩住！聽你這樣講終於安心了！」", note: "用真實觀察到的亮點（尾奏穩住）取代空泛誇獎，把聚光燈從失誤移回整體。" },
-      { id: "33B2", role: "funny", text: "「走，先去吃宵夜，規定今晚每吃一塊鹽酥雞就忘掉 0.5 秒的雜音！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈那我只要吃兩塊就忘光了耶！」", note: "可愛的宵夜梗，歡樂但沒給到具體正向回饋。" },
+      { id: "33B2", role: "funny", text: "「走，先去吃宵夜，規定今晚每吃一塊炸杏鮑菇就忘掉 0.5 秒的雜音！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈那我只要吃兩塊就忘光了耶！」", note: "可愛的宵夜梗，歡樂但沒給到具體正向回饋。" },
       { id: "33B3", role: "funny", text: "「等下看錄影檔的時候，遇到那一秒我負責在旁邊大聲咳嗽幫你物理消音！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 2, ledger: 0, os: "「哈哈哈這樣整支影片只會記得你在狂咳吧！」", note: "義氣滿滿的搞笑點子，純屬娛樂。" },
       { id: "33B4", role: "subtle", text: "「等下慶功宴別再一直重看剛剛的錄影檔囉，越看只會越鑽牛角尖！」", lights: { zhen: 2, shan: 2, shi: 1, yi: 1 }, energy: -2, safety: 2, ledger: 0, os: "「知道啦，但手還是很癢想確認剛剛到底有多明顯…」", note: "善意提醒，但聽起來略帶叮嚀管束感。" },
       { id: "33B5", role: "subtle", text: "「你今天站那麼久手超痠吧？吉他跟音箱都交給我幫你一路扛回宿舍！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: -11, safety: 2, ledger: 2, os: "「不用啦我自己背吉他就好，音箱那麼重害你扛我會很不好意思…」", note: "用過度體力代勞表達安慰，既耗自己電量又造成對方負擔。" },
@@ -129,7 +129,7 @@ window.AIYU_DATA.campus.push(
       { id: "36A6", role: "subtle", text: "「其實先發體力消耗超大容易受傷，你不用硬撐全場反而比較安全啦！」", lights: { zhen: 1, shan: 2, shi: 0, yi: 0 }, energy: -2, safety: -5, ledger: 0, os: "「練球就是為了上場打啊，講得好像上場很倒楣一樣…」", note: "強行找好處反而讓對方覺得你不懂他對這項運動的熱愛。" }
     ],
     cardsB: [
-      { id: "36B1", role: "best", text: "「你這學期每次早起晨練我都有看到，那份毅力真的很強。今晚先不聊戰術，想一起去吃大碗牛肉麵還是先回宿舍休息？」", lights: { zhen: 2, shan: 2, shi: 2, yi: 2 }, energy: 4, safety: 10, ledger: 0, os: "「謝謝你有看見我這學期有多拼！走啦，去吃大碗牛肉麵！」", note: "用真實觀察肯定他的投入，再把今晚的節奏交給他決定。" },
+      { id: "36B1", role: "best", text: "「你這學期每次早起晨練我都有看到，那份毅力真的很強。今晚先不聊戰術，想一起去吃大碗番茄紅燒拉麵還是先回宿舍休息？」", lights: { zhen: 2, shan: 2, shi: 2, yi: 2 }, energy: 4, safety: 10, ledger: 0, os: "「謝謝你有看見我這學期有多拼！走啦，去吃大碗番茄紅燒拉麵！」", note: "用真實觀察肯定他的投入，再把今晚的節奏交給他決定。" },
       { id: "36B2", role: "funny", text: "「大專盃那天我負責買一塊超亮的加油板去場邊，不管你什麼時候上場我都第一個尖叫！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈哈千萬不要做太浮誇的燈牌啦，我會害羞！」", note: "很暖的搞笑應援，輕鬆有趣。" },
       { id: "36B3", role: "funny", text: "「走，我們去飲料店點一杯『先發等級』的大杯手搖，先在熱量上拿下第一名！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 2, ledger: 0, os: "「哈哈喝完明天教練就要叫我多跑十圈了！」", note: "無害冷笑話，緩和氣氛可以。" },
       { id: "36B4", role: "subtle", text: "「別灰心，大二還有很多場比賽，繼續全勤下去明年一定輪到你先發！」", lights: { zhen: 2, shan: 2, shi: 1, yi: 1 }, energy: -1, safety: 3, ledger: 0, os: "「嗯，希望明年真的有機會吧…」", note: "標準鼓勵，溫和但稍微泛泛。" },

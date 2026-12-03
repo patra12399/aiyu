@@ -167,7 +167,7 @@ window.AIYU_DATA.campus.push(
     cardsA: [
       { id: "48A1", role: "best", text: "看見心裡一閃而過的失落，穩住自己回：「沒關係呀！那祝你們週四吃得開心！」", lights: { zhen: 2, shan: 2, shi: 2, yi: 2 }, energy: 4, safety: 10, ledger: 0, os: "「回得好大方好沒壓力！下週有空我主動約他去吃！」", note: "記住『拒絕一次邀約不等於拒絕你這個人』，溫和大方最自在。" },
       { id: "48A2", role: "funny", text: "「沒關係，看來這碗拉麵跟我們兩個的緣分還需要再熬一週的豚骨湯頭！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈再熬一週湯頭會更濃喔！下次再約！」", note: "可愛的拉麵幽默能緩和自己的小尷尬，氣氛很輕鬆。" },
-      { id: "48A3", role: "funny", text: "「好喔！那我週四就自己先去當先遣部隊，幫你確認那家叉燒厚不厚！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈等你回報叉燒厚度！」", note: "幽默化解落單感，輕鬆自然。" },
+      { id: "48A3", role: "funny", text: "「好喔！那我週四就自己先去當先遣部隊，幫你確認那家豆皮跟湯頭夠不夠濃！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈等你回報豆皮跟湯頭好不好喝！」", note: "幽默化解落單感，輕鬆自然。" },
       { id: "48A4", role: "subtle", text: "「喔喔好吧沒關係，那週五、週六或下週一你有哪一天有空嗎？」", lights: { zhen: 2, shan: 2, shi: 1, yi: 1 }, energy: -4, safety: 1, ledger: 0, os: "「呃…突然一口氣問三天，我現在還沒排好下週行程有點壓力…」", note: "急著立刻敲定下個日期，容易讓剛婉拒你的對方感到壓力。" },
       { id: "48A5", role: "subtle", text: "「抱歉是不是我約得太突然打擾到你了？沒關係不用覺得不好意思喔！」", lights: { zhen: 1, shan: 2, shi: 0, yi: 0 }, energy: -8, safety: -3, ledger: 0, os: "「沒有打擾啦，就是剛好有約而已，怎麼突然一直道歉…」", note: "把單純撞期腦補成自己做錯事，反而讓氣氛變沉重。" },
       { id: "48A6", role: "subtle", text: "只冷冷回一個「喔好」，心想「他是不是根本不想跟我吃飯，以後別主動約了」。", lights: { zhen: 1, shan: 0, shi: 0, yi: 0 }, energy: -10, safety: -8, ledger: 1, os: "「我真的只是剛好有約，怎麼回得這麼冷漠，是我惹他生氣了嗎…」", note: "玻璃心自動開啟冷漠防禦，反而讓原本的好朋友一頭霧水。" }

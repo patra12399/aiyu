@@ -154,7 +154,7 @@ window.AIYU_DATA.work.push(
       { id: "W47B1", role: "best", text: "笑笑聊兩句彼此平常愛吃的重口味類型就自然翻頁，不把這件小事放在心上。", lights: { zhen: 2, shan: 2, shi: 2, yi: 2 }, energy: 4, safety: 10, ledger: 0, os: "「原來你也愛吃麻辣鍋，下次部門聚餐就提這間！」", note: "把一次口味差異變成更了解彼此的起點，輕盈自在。" },
       { id: "W47B2", role: "funny", text: "「為了補償你今天午餐的平淡，我宣布今天下午茶團購的點單主導權交給你！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 3, ledger: 0, os: "「哈哈這權力不錯，那下午訂珍珠鮮奶！」", note: "幽默大方，氣氛愉快。" },
       { id: "W47B3", role: "funny", text: "「沒事，這證明了我的推薦名單非常多元，從重鹹到養生清淡通通涵蓋！」", lights: { zhen: 1, shan: 2, shi: 1, yi: 0 }, energy: 0, safety: 2, ledger: 0, os: "「哈哈很會幫自己圓場喔！」", note: "可愛自嘲，輕鬆收尾。" },
-      { id: "W47B4", role: "subtle", text: "「了解！那你平常附近有什麼口袋愛店也分享一間給我踩點看看！」", lights: { zhen: 2, shan: 2, shi: 1, yi: 1 }, energy: -1, safety: 4, ledger: 0, os: "「好啊我推薦路口那家牛肉麵！」", note: "自然禮貌的交流，穩妥不尷尬。" },
+      { id: "W47B4", role: "subtle", text: "「了解！那你平常附近有什麼口袋愛店也分享一間給我踩點看看！」", lights: { zhen: 2, shan: 2, shi: 1, yi: 1 }, energy: -1, safety: 4, ledger: 0, os: "「好啊我推薦路口那家蔬食拉麵！」", note: "自然禮貌的交流，穩妥不尷尬。" },
       { id: "W47B5", role: "subtle", text: "為了挽回面子，下午特地花半小時寫了一份十家精選餐廳評比表傳給他。", lights: { zhen: 1, shan: 2, shi: 0, yi: 0 }, energy: -11, safety: 1, ledger: 2, os: "「哇不用這麼認真寫十家評比啦，我只是隨口說那碗麵偏淡而已…」", note: "過度用力證明自己眼光好，典型的自我形象維護耗電。" },
       { id: "W47B6", role: "subtle", text: "整個下午都在想：「他會不會覺得我品味很差，連餐廳都不會挑？」", lights: { zhen: 1, shan: 1, shi: 1, yi: 0 }, energy: -10, safety: 0, ledger: 0, os: "「（人家吃完午飯三分鐘就去寫報告了，完全沒多想）」", note: "一碗麵只是麵，不用繞回來證明『我是誰』。" }
     ]
