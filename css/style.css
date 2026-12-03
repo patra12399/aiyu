@@ -64,7 +64,7 @@ body {
   top: 0;
   z-index: 30;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   padding: 10px 12px;
   background: rgba(242, 234, 220, 0.96);
@@ -73,8 +73,8 @@ body {
 }
 
 .mode-tab {
-  padding: 8px 6px;
-  font-size: 13px;
+  padding: 8px 4px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--twilight-mid);
   background: var(--card-bg);
@@ -1055,4 +1055,368 @@ body {
 .toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================
+   結局圖鑑彈窗樣式 (Ending Gallery)
+   ========================================= */
+.gallery-intro {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.gallery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gallery-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.gallery-item.unlocked {
+  background: var(--sage-light);
+  border-color: var(--sage-main);
+}
+
+.gallery-item.locked {
+  opacity: 0.72;
+}
+
+.gallery-item-title {
+  font-weight: 800;
+  color: var(--twilight-dark);
+  margin-bottom: 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gallery-item-hint {
+  font-size: 12px;
+  color: var(--twilight-mid);
+}
+
+
+/* =========================================
+   第四分頁：複習題庫與重現練習樣式 (Review Mode)
+   ========================================= */
+.review-header-card,
+.review-preview-card,
+.review-grid-card {
+  background: var(--card-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.review-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--twilight-dark);
+  margin-bottom: 4px;
+}
+
+.review-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.review-version-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.rev-ver-btn {
+  padding: 8px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--twilight-mid);
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rev-ver-btn.active {
+  background: var(--twilight-dark);
+  color: #FFF;
+  border-color: var(--twilight-dark);
+}
+
+.review-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.review-filters {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.rev-filter-btn {
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--twilight-mid);
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.rev-filter-btn.active {
+  background: var(--sage-main);
+  color: var(--twilight-dark);
+  border-color: var(--sage-dark);
+}
+
+.rev-progress-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sage-dark);
+  background: var(--sage-light);
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.rev-prev-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--twilight-dark);
+  margin: 6px 0;
+}
+
+.rev-prev-text {
+  font-size: 13px;
+  color: var(--twilight-mid);
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.rev-prev-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-compact {
+  padding: 11px 10px !important;
+  font-size: 13px !important;
+}
+
+.review-grid-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.rev-num-btn {
+  position: relative;
+  padding: 10px 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--twilight-dark);
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rev-num-btn.mastered {
+  background: var(--sage-light);
+  border-color: var(--sage-dark);
+  color: var(--sage-dark);
+}
+
+.rev-num-btn.selected {
+  background: var(--twilight-dark);
+  border-color: var(--twilight-dark);
+  color: #FFF;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.rev-check {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.review-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.review-banner-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.review-pill {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--twilight-dark);
+}
+
+.review-hand-tag {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--gold-bg);
+  color: var(--twilight-dark);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.review-banner-btns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-mini {
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--twilight-dark);
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.choice-card.last-picked {
+  border-style: dashed;
+  border-color: var(--gold-accent);
+  background: var(--gold-bg);
+}
+
+.last-picked-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--twilight-dark);
+  background: #EFE3C8;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.review-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.review-sub-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.review-nav-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.review-nav-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.review-history-box {
+  background: var(--card-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.review-history-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--twilight-dark);
+  margin-bottom: 8px;
+}
+
+.review-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.review-history-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.review-history-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--twilight-dark);
+  margin-bottom: 2px;
+}
+
+.review-history-lights {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.played-tag-btn {
+  cursor: pointer;
+  border: 1px solid var(--border-soft);
+  background: var(--card-white);
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.played-tag-btn:hover {
+  border-color: var(--twilight-mid);
+  background: var(--sage-light);
 }

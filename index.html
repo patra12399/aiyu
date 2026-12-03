@@ -4,18 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>愛語檢查器：拆除對話地雷</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4.0">
 </head>
 <body>
   <div class="app-shell">
-    <!-- 頂部三版本情境分頁列 -->
-    <nav class="mode-tabs" id="mode-tabs" aria-label="情境版本切換">
-      <button class="mode-tab active" type="button" data-mode="campus">🎓 大學生版</button>
-      <button class="mode-tab" type="button" data-mode="work">💼 社會人版</button>
-      <button class="mode-tab" type="button" data-mode="family">🏡 家庭版</button>
+    <!-- 頂部四分頁列：三版本挑戰 + 複習題庫 -->
+    <nav class="mode-tabs" id="mode-tabs" aria-label="情境版本與複習切換">
+      <button class="mode-tab active" type="button" data-mode="campus">🎓 大學生</button>
+      <button class="mode-tab" type="button" data-mode="work">💼 社會人</button>
+      <button class="mode-tab" type="button" data-mode="family">🏡 家庭</button>
+      <button class="mode-tab" type="button" data-mode="review">📖 複習</button>
     </nav>
 
-    <!-- 頂部狀態列 (遊戲中顯示) -->
+    <!-- 頂部狀態列 (正常遊戲中顯示) -->
     <header class="hud" id="hud" style="display: none;">
       <div class="hud-top">
         <span class="stage-pill" id="hud-stage">第 1 / 4 關</span>
@@ -52,7 +53,7 @@
         <div class="hero-icon" id="hero-icon">🎓</div>
         <span class="hero-tag" id="hero-tag">大學生版 × 四攝法實戰</span>
         <h1 class="hero-title">愛語檢查器：拆除對話地雷</h1>
-        <p class="hero-sub" id="hero-sub">高共鳴不一定需要高字數。<br>收錄 30 個校園日常現場，每次隨機抽選 4 關挑戰。</p>
+        <p class="hero-sub" id="hero-sub">高共鳴不一定需要高字數。<br>收錄 50 個校園日常現場，每次隨機抽選 4 關挑戰。</p>
         <ul class="intro-rules">
           <li><strong>雙卡拆彈</strong>：每關依序挑選「觀察鏡頭卡」與「後續行動卡」，組出你的真實應對。</li>
           <li><strong>小心似是而非</strong>：每步從 6 張備選牌中抽出 4 張——除了最佳愛語，還混有「好笑但沒什麼用」與「乍聽可以卻暗含雷」的選項。</li>
@@ -63,8 +64,72 @@
       </div>
     </main>
 
-    <!-- 畫面 2：關卡挑戰與驗算 -->
+    <!-- 畫面 1.5：複習題目與選題號 -->
+    <main class="screen" id="screen-review">
+      <section class="review-header-card">
+        <div class="review-head-row">
+          <div>
+            <h2 class="review-title">📖 題庫複習與重現練習</h2>
+            <p class="review-sub">挑選任一版本與題號，可重現同組選項或展開全部 6 張備選牌，反覆體會怎麼說更好。</p>
+          </div>
+        </div>
+
+        <!-- 版本選擇 -->
+        <div class="review-version-bar" id="review-version-bar">
+          <button class="rev-ver-btn active" type="button" data-rev-mode="campus">🎓 大學生 (50)</button>
+          <button class="rev-ver-btn" type="button" data-rev-mode="work">💼 社會人 (50)</button>
+          <button class="rev-ver-btn" type="button" data-rev-mode="family">🏡 家庭 (50)</button>
+        </div>
+
+        <!-- 主題篩選與已滿燈進度 -->
+        <div class="review-filter-row">
+          <div class="review-filters" id="review-filters">
+            <button class="rev-filter-btn active" type="button" data-pool="all">全部</button>
+            <button class="rev-filter-btn" type="button" data-pool="empathy">共情安慰</button>
+            <button class="rev-filter-btn" type="button" data-pool="boundary">溫柔界線</button>
+            <button class="rev-filter-btn" type="button" data-pool="presence">無畏陪伴</button>
+          </div>
+          <span class="rev-progress-badge" id="rev-progress-badge">✨ 已滿燈 0 / 50</span>
+        </div>
+      </section>
+
+      <!-- 已選題目預覽卡 -->
+      <section class="review-preview-card" id="review-preview-card">
+        <div class="scenario-meta">
+          <span class="scenario-label" id="rev-prev-label">情境 #01</span>
+          <span class="scenario-cat" id="rev-prev-cat">主題</span>
+        </div>
+        <h3 class="rev-prev-title" id="rev-prev-title">請點選下方題號</h3>
+        <p class="rev-prev-text" id="rev-prev-text"></p>
+        <div class="rev-prev-actions">
+          <button class="btn-primary btn-compact" id="btn-rev-start-4" type="button">🎯 開始練習（4 張手牌）</button>
+          <button class="btn-secondary btn-compact" id="btn-rev-start-6" type="button">📚 全牌練習（全部 6 張）</button>
+        </div>
+      </section>
+
+      <!-- 題號選擇格 (#01 - #50) -->
+      <section class="review-grid-card">
+        <div class="review-grid-hint">
+          <span>點選題號預覽（綠框代表已達成四燈全亮）</span>
+        </div>
+        <div class="review-grid" id="review-grid"></div>
+      </section>
+    </main>
+
+    <!-- 畫面 2：關卡挑戰與驗算（同時支援正常挑戰與複習練習） -->
     <main class="screen" id="screen-game">
+      <!-- 複習模式頂部工具列（僅在複習模式顯示） -->
+      <div class="review-banner" id="review-banner" style="display: none;">
+        <div class="review-banner-info">
+          <span class="review-pill" id="rev-banner-title">📖 複習模式</span>
+          <span class="review-hand-tag" id="rev-hand-tag">4 張手牌</span>
+        </div>
+        <div class="review-banner-btns">
+          <button class="btn-mini" id="btn-rev-top-cheat" type="button">小抄</button>
+          <button class="btn-mini" id="btn-rev-top-back" type="button">題號清單</button>
+        </div>
+      </div>
+
       <!-- 情境卡片 -->
       <section class="scenario-card">
         <div class="scenario-meta">
@@ -149,7 +214,26 @@
           </div>
         </section>
 
+        <!-- 正常模式按鈕 -->
         <button class="btn-primary" id="btn-next" type="button">前往下一關</button>
+
+        <!-- 複習模式專屬：本次試練紀錄與重現選擇操作區 -->
+        <div id="review-actions" class="review-actions" style="display: none;">
+          <div class="review-history-box" id="review-history-box" style="display: none;">
+            <span class="review-history-title">📝 本題練習紀錄（點擊下方按鈕可重現選擇再比較）</span>
+            <div class="review-history-list" id="review-history-list"></div>
+          </div>
+          <button class="btn-primary" id="btn-review-replay" type="button">🔁 重現剛才選項・再練一次</button>
+          <div class="review-sub-actions">
+            <button class="btn-secondary btn-compact" id="btn-review-toggle-six" type="button">📚 展開全部 6 張牌</button>
+            <button class="btn-secondary btn-compact" id="btn-review-redraw" type="button">🎲 重抽 4 張手牌</button>
+          </div>
+          <div class="review-nav-actions">
+            <button class="btn-secondary btn-compact" id="btn-review-prev" type="button">⏮️ 上一題</button>
+            <button class="btn-secondary btn-compact" id="btn-review-back" type="button">📋 回清單</button>
+            <button class="btn-secondary btn-compact" id="btn-review-next" type="button">⏭️ 下一題</button>
+          </div>
+        </div>
       </div>
     </main>
 
@@ -214,6 +298,7 @@
 
       <div class="action-stack">
         <button class="btn-primary" id="btn-copy" type="button">📋 複製戰績文字</button>
+        <button class="btn-secondary" id="btn-open-gallery" type="button">🏅 查看結局圖鑑（<span id="gallery-progress">0 / 12</span>）</button>
         <button class="btn-secondary" id="btn-restart" type="button">🔄 換 4 個新情境・再玩一次</button>
       </div>
     </main>
@@ -251,25 +336,43 @@
     </div>
   </div>
 
+  <!-- 結局圖鑑彈窗 -->
+  <div class="modal-backdrop" id="modal-gallery">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🏅 結局稱號圖鑑（<span id="gallery-modal-count">0 / 12</span>）</h3>
+        <button class="btn-close" id="btn-close-gallery" type="button" aria-label="關閉">×</button>
+      </div>
+      <p class="gallery-intro">嘗試不同對話風格，收集全部 12 種社交節能稱號！</p>
+      <div class="gallery-list" id="gallery-list"></div>
+    </div>
+  </div>
+
   <!-- 輕提示 Toast -->
   <div class="toast" id="toast">已複製戰績文字！</div>
 
-  <!-- 大學生版題庫 (30 題) -->
-  <script src="js/campus-1.js"></script>
-  <script src="js/campus-2.js"></script>
-  <script src="js/campus-3.js"></script>
+  <!-- 大學生版題庫 (50 題) -->
+  <script src="js/campus-1.js?v=4.0"></script>
+  <script src="js/campus-2.js?v=4.0"></script>
+  <script src="js/campus-3.js?v=4.0"></script>
+  <script src="js/campus-4.js?v=4.0"></script>
+  <script src="js/campus-5.js?v=4.0"></script>
 
-  <!-- 社會人版題庫 (30 題) -->
-  <script src="js/work-1.js"></script>
-  <script src="js/work-2.js"></script>
-  <script src="js/work-3.js"></script>
+  <!-- 社會人版題庫 (50 題) -->
+  <script src="js/work-1.js?v=4.0"></script>
+  <script src="js/work-2.js?v=4.0"></script>
+  <script src="js/work-3.js?v=4.0"></script>
+  <script src="js/work-4.js?v=4.0"></script>
+  <script src="js/work-5.js?v=4.0"></script>
 
-  <!-- 家庭版題庫 (30 題) -->
-  <script src="js/family-1.js"></script>
-  <script src="js/family-2.js"></script>
-  <script src="js/family-3.js"></script>
+  <!-- 家庭版題庫 (50 題) -->
+  <script src="js/family-1.js?v=4.0"></script>
+  <script src="js/family-2.js?v=4.0"></script>
+  <script src="js/family-3.js?v=4.0"></script>
+  <script src="js/family-4.js?v=4.0"></script>
+  <script src="js/family-5.js?v=4.0"></script>
 
   <!-- 核心遊戲引擎 -->
-  <script src="js/game.js"></script>
+  <script src="js/game.js?v=4.0"></script>
 </body>
 </html>
